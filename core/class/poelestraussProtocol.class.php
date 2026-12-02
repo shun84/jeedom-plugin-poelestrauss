@@ -1,6 +1,6 @@
 <?php
 /*
- * Plugin Tuya Local pour Jeedom
+ * Plugin Poêle Strauss pour Jeedom
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -20,7 +20,7 @@
  * Protocole local Tuya, version 3.3 : trames 0x55AA sur TCP 6668, charge utile chiffrée en AES-128-ECB avec la clé locale.
  * Lecture seule pour l'instant : seule la demande d'état (DP_QUERY) est envoyée.
  */
-class tuyalocalProtocol {
+class poelestraussProtocol {
   const PORT = 6668;
   const PREFIX = 0x000055AA;
   const SUFFIX = 0x0000AA55;

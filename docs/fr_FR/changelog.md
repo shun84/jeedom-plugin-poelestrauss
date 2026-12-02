@@ -1,4 +1,8 @@
-# Changelog Tuya Local
+# Changelog Poêle Strauss
+
+# 0.5.0
+
+- Nouvel ID logique `poelestrauss` (l'ID `tuyalocal` est déjà pris par un plugin du Market) ; nom affiché « Poêle Strauss »
 
 # 0.4.0
 

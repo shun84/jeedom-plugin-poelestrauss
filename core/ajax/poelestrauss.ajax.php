@@ -6,13 +6,13 @@ try {
     throw new Exception(__('401 - Accès non autorisé', __FILE__));
   }
   ajax::init();
-  require_once __DIR__ . '/../class/tuyalocal.class.php';
+  require_once __DIR__ . '/../class/poelestrauss.class.php';
 
   if (init('action') == 'test') {
     $eqLogic = eqLogic::byId(init('id'));
     // Clé laissée vide dans le formulaire : celle déjà enregistrée
-    $key = init('localKey') != '' ? init('localKey') : (is_object($eqLogic) && $eqLogic->getEqType_name() == 'tuyalocal' ? $eqLogic->getConfiguration('localKey') : '');
-    $dps = tuyalocalProtocol::status(init('host'), init('deviceId'), $key);
+    $key = init('localKey') != '' ? init('localKey') : (is_object($eqLogic) && $eqLogic->getEqType_name() == 'poelestrauss' ? $eqLogic->getConfiguration('localKey') : '');
+    $dps = poelestraussProtocol::status(init('host'), init('deviceId'), $key);
     ajax::success(count($dps));
   }
 

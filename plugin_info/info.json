@@ -1,9 +1,9 @@
 {
-    "id": "tuyalocal",
-    "name": "Tuya Local",
-    "pluginVersion": "0.4.0",
+    "id": "poelestrauss",
+    "name": "Poêle Strauss",
+    "pluginVersion": "0.5.0",
     "description": {
-        "fr_FR": "Lecture et commande locales d'appareils Tuya (protocole 3.3), sans cloud"
+        "fr_FR": "Pilotage local, sans cloud, du poêle à granulés Strauss Egra (module Wi-Fi Tuya, protocole 3.3)"
     },
     "licence": "AGPL",
     "author": "Shun",

@@ -86,7 +86,7 @@ document.getElementById('bt_tuyaTest')?.addEventListener('click', function () {
   }
   domUtils.ajax({
     type: 'POST',
-    url: 'plugins/tuyalocal/core/ajax/tuyalocal.ajax.php',
+    url: 'plugins/poelestrauss/core/ajax/poelestrauss.ajax.php',
     data: { action: 'test', id: document.querySelector('.eqLogicAttr[data-l1key=id]').jeeValue(), host: value('host'), deviceId: value('deviceId'), localKey: value('localKey') },
     dataType: 'json',
     error: function (error) {

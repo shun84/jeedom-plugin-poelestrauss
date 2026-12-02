@@ -1,6 +1,6 @@
 <?php
 /*
- * Plugin Tuya Local pour Jeedom
+ * Plugin Poêle Strauss pour Jeedom
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -17,9 +17,9 @@
  */
 
 require_once __DIR__ . '/../../../../core/php/core.inc.php';
-require_once __DIR__ . '/tuyalocalProtocol.class.php';
+require_once __DIR__ . '/poelestraussProtocol.class.php';
 
-class tuyalocal extends eqLogic {
+class poelestrauss extends eqLogic {
   // Points du poêle Strauss Egra (profil « eurom_wifi_thermostat » de Tuya Local, corrigé : le point 6 est le verrouillage du panneau, vérifié sur le poêle)
   // n° => [logicalId, nom, sous-type, unité, conversion, visible, historisée]
   public static $_profile = array(
@@ -39,14 +39,14 @@ class tuyalocal extends eqLogic {
   /*     * ***************************Tâches******************************* */
 
   public static function cron() {
-    foreach (eqLogic::byType('tuyalocal', true) as $eqLogic) {
+    foreach (eqLogic::byType('poelestrauss', true) as $eqLogic) {
       if ($eqLogic->getConfiguration('host') == '' || $eqLogic->getConfiguration('deviceId') == '' || $eqLogic->getConfiguration('localKey') == '') {
         continue;
       }
       try {
         $eqLogic->refreshData();
       } catch (Throwable $e) {
-        log::add('tuyalocal', 'debug', $eqLogic->getHumanName() . ' : ' . $e->getMessage());
+        log::add('poelestrauss', 'debug', $eqLogic->getHumanName() . ' : ' . $e->getMessage());
       }
     }
   }
@@ -92,7 +92,7 @@ class tuyalocal extends eqLogic {
   public function preSave() {
     foreach (array('host' => 'checkHost', 'deviceId' => 'checkDeviceId', 'localKey' => 'checkLocalKey') as $key => $check) {
       $value = trim((string) $this->getConfiguration($key));
-      $this->setConfiguration($key, $value == '' ? '' : tuyalocalProtocol::$check($value));
+      $this->setConfiguration($key, $value == '' ? '' : poelestraussProtocol::$check($value));
     }
     // Autre appareil : la commande doit être autorisée à nouveau
     $previous = $this->getId() == '' ? null : eqLogic::byId($this->getId());
@@ -167,7 +167,7 @@ class tuyalocal extends eqLogic {
 
   /** Un seul échange à la fois avec l'appareil : il n'accepte qu'une connexion. */
   private function withLock($_callback) {
-    $lock = fopen(jeedom::getTmpFolder('tuyalocal') . '/device_' . intval($this->getId()), 'c');
+    $lock = fopen(jeedom::getTmpFolder('poelestrauss') . '/device_' . intval($this->getId()), 'c');
     if ($lock === false || !flock($lock, LOCK_EX)) {
       throw new Exception(__('Verrou indisponible', __FILE__));
     }
@@ -213,10 +213,10 @@ class tuyalocal extends eqLogic {
       throw new Exception(__('Commande désactivée sur cet équipement', __FILE__));
     }
     $dps = self::buildOrder($_action, $_value);
-    log::add('tuyalocal', 'info', $this->getHumanName() . ' : ' . __('ordre', __FILE__) . ' ' . json_encode($dps));
+    log::add('poelestrauss', 'info', $this->getHumanName() . ' : ' . __('ordre', __FILE__) . ' ' . json_encode($dps));
     $this->withLock(function () use ($dps) {
       // Réponse poussée par l'appareil juste après l'ordre : elle confirme les points absents de sa lecture normale (le mode, par exemple)
-      $echo = tuyalocalProtocol::control($this->getConfiguration('host'), $this->getConfiguration('deviceId'), $this->getConfiguration('localKey'), $dps, 3, $this->getConfiguration('port', tuyalocalProtocol::PORT));
+      $echo = poelestraussProtocol::control($this->getConfiguration('host'), $this->getConfiguration('deviceId'), $this->getConfiguration('localKey'), $dps, 3, $this->getConfiguration('port', poelestraussProtocol::PORT));
       $echo = is_array($echo) ? $echo : array();
       if (count($echo) > 0) {
         $this->applyDps($echo);
@@ -227,7 +227,7 @@ class tuyalocal extends eqLogic {
       for ($i = 0; $i < 3; $i++) {
         sleep(1);
         try {
-          $read = tuyalocalProtocol::status($this->getConfiguration('host'), $this->getConfiguration('deviceId'), $this->getConfiguration('localKey'), 5, $this->getConfiguration('port', tuyalocalProtocol::PORT));
+          $read = poelestraussProtocol::status($this->getConfiguration('host'), $this->getConfiguration('deviceId'), $this->getConfiguration('localKey'), 5, $this->getConfiguration('port', poelestraussProtocol::PORT));
         } catch (Exception $e) {
           continue;
         }
@@ -243,7 +243,7 @@ class tuyalocal extends eqLogic {
         }
       }
       $message = __('Ordre non confirmé par l\'appareil', __FILE__) . ' ' . json_encode($dps);
-      log::add('tuyalocal', 'error', $this->getHumanName() . ' : ' . $message);
+      log::add('poelestrauss', 'error', $this->getHumanName() . ' : ' . $message);
       throw new Exception($message);
     });
   }
@@ -255,9 +255,9 @@ class tuyalocal extends eqLogic {
     if (is_object(cmd::byEqLogicIdCmdName($this->getId(), $_name))) {
       $_name .= ' (' . $_logicalId . ')';
     }
-    $cmd = new tuyalocalCmd();
+    $cmd = new poelestraussCmd();
     $cmd->setEqLogic_id($this->getId());
-    $cmd->setEqType('tuyalocal');
+    $cmd->setEqType('poelestrauss');
     $cmd->setLogicalId($_logicalId);
     $cmd->setName($_name);
     $cmd->setType($_type);
@@ -326,9 +326,9 @@ class tuyalocal extends eqLogic {
     foreach (self::$_modes as $code => $label) {
       $data['modes'][] = array('code' => $code, 'label' => $label);
     }
-    $id = 'tuyalocalW' . $this->getId() . '_' . mt_rand();
+    $id = 'poelestraussW' . $this->getId() . '_' . mt_rand();
     $replace['#cmd#'] = '<div class="tls" id="' . $id . '"></div><script>' . file_get_contents(__DIR__ . '/../../desktop/js/widget.js')
-      . "\ntuyalocalStove.init(" . json_encode($id) . ', ' . json_encode($data, JSON_HEX_TAG | JSON_HEX_AMP) . ')</script>';
+      . "\npoelestraussStove.init(" . json_encode($id) . ', ' . json_encode($data, JSON_HEX_TAG | JSON_HEX_AMP) . ')</script>';
     $replace['#eqLogic_class#'] = 'eqLogic_layout_default';
     return $this->postToHtml($_version, template_replace($replace, getTemplate('core', $version, 'eqLogic')));
   }
@@ -348,7 +348,7 @@ class tuyalocal extends eqLogic {
   public function refreshData() {
     try {
       $dps = $this->withLock(function () {
-        return tuyalocalProtocol::status($this->getConfiguration('host'), $this->getConfiguration('deviceId'), $this->getConfiguration('localKey'), 5, $this->getConfiguration('port', tuyalocalProtocol::PORT));
+        return poelestraussProtocol::status($this->getConfiguration('host'), $this->getConfiguration('deviceId'), $this->getConfiguration('localKey'), 5, $this->getConfiguration('port', poelestraussProtocol::PORT));
       });
     } catch (Exception $e) {
       $this->setOffline($e->getMessage());
@@ -357,7 +357,7 @@ class tuyalocal extends eqLogic {
     $this->applyDps($dps);
     $this->linkActions();
     if ($this->getCache('offline', 0) == 1) {
-      log::add('tuyalocal', 'info', $this->getHumanName() . ' : ' . __('de nouveau joignable', __FILE__));
+      log::add('poelestrauss', 'info', $this->getHumanName() . ' : ' . __('de nouveau joignable', __FILE__));
       $this->setCache('offline', 0);
     }
     $this->checkAndUpdateCmd('online', 1);
@@ -368,18 +368,18 @@ class tuyalocal extends eqLogic {
       return;
     }
     $this->setCache('offline', 1);
-    log::add('tuyalocal', 'warning', $this->getHumanName() . ' : ' . $_message);
+    log::add('poelestrauss', 'warning', $this->getHumanName() . ' : ' . $_message);
     $this->checkAndUpdateCmd('online', 0);
   }
 }
 
-class tuyalocalCmd extends cmd {
+class poelestraussCmd extends cmd {
   public function execute($_options = array()) {
     if ($this->getLogicalId() == 'refresh') {
       $this->getEqLogic()->refreshData();
       return;
     }
-    if (isset(tuyalocal::$_actions[$this->getLogicalId()])) {
+    if (isset(poelestrauss::$_actions[$this->getLogicalId()])) {
       $keys = array('slider' => 'slider', 'select' => 'select');
       $key = isset($keys[$this->getSubType()]) ? $keys[$this->getSubType()] : '';
       $this->getEqLogic()->order($this->getLogicalId(), $key != '' && isset($_options[$key]) ? $_options[$key] : null);

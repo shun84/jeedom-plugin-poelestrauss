@@ -1,6 +1,6 @@
-/* Widget poêle Tuya Local : état, température, consigne, puissance, mode, ECO, verrouillage, marche/arrêt */
-if (typeof window.tuyalocalStove !== 'object') {
-  window.tuyalocalStove = (function () {
+/* Widget Poêle Strauss : état, température, consigne, puissance, mode, ECO, verrouillage, marche/arrêt */
+if (typeof window.poelestraussStove !== 'object') {
+  window.poelestraussStove = (function () {
     var ON = '#E8822A'
     var OFF = '#7F8C8D'
     var RED = '#E74C3C'
@@ -50,9 +50,9 @@ if (typeof window.tuyalocalStove !== 'object') {
     var index = {}
 
     function css() {
-      if (document.getElementById('tuyalocalStoveStyle')) return
+      if (document.getElementById('poelestraussStoveStyle')) return
       var style = document.createElement('style')
-      style.id = 'tuyalocalStoveStyle'
+      style.id = 'poelestraussStoveStyle'
       style.textContent = STYLE
       document.head.appendChild(style)
     }

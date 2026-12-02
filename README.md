@@ -1,10 +1,10 @@
-# Tuya Local
+# Poêle Strauss
 
-<img src="plugin_info/tuyalocal_icon.png" alt="Icône du plugin Tuya Local" width="96">
+<img src="plugin_info/poelestrauss_icon.png" alt="Icône du plugin Poêle Strauss" width="96">
 
 Plugin [Jeedom](https://www.jeedom.com) pour piloter **en local**, sans cloud, un poêle à granulés **Strauss Egra** équipé de son module Wi-Fi Tuya.
 
-**Version 0.4.0** · Jeedom 4.4 ou supérieur · sans dépendance ni démon
+**Version 0.5.0** · Jeedom 4.4 ou supérieur · sans dépendance ni démon
 
 > **Plugin spécifique.** Il a été écrit et testé pour un seul appareil : le poêle à granulés Strauss Egra V2 avec l'option Wi-Fi (module Tuya, protocole 3.3). Ce n'est pas un plugin Tuya universel : un autre appareil Tuya sera lu (ses points apparaîtront en « DP n »), mais les noms, les modes et les commandes ne lui correspondront pas.
 >
@@ -34,7 +34,7 @@ La consigne sert en mode **Temp**, la puissance en mode **Manuel** : le widget e
 
 ## Installation
 
-1. Installer le plugin depuis GitHub (ID logique `tuyalocal`), puis l'activer.
+1. Installer le plugin depuis GitHub (ID logique `poelestrauss`), puis l'activer.
 2. Récupérer l'**identifiant de l'appareil** et sa **clé locale** (16 caractères), par exemple avec [tinytuya](https://github.com/jasonacox/tinytuya) ou depuis une intégration existante. La clé change si le poêle est ré-appairé dans l'application.
 3. Créer un équipement, saisir l'adresse IP, l'identifiant et la clé, cliquer sur **Tester**, puis sauvegarder et cocher **Activer**.
 4. Pour piloter : cocher **Autoriser la commande**.
@@ -61,6 +61,6 @@ La consigne sert en mode **Temp**, la puissance en mode **Manuel** : le widget e
 
 [GNU AGPL v3](LICENSE).
 
-`desktop/js/tuyalocal.js` est issu du [template de plugin Jeedom](https://github.com/jeedom/plugin-template) et garde sa notice d'origine (GNU GPL v3 ou ultérieure), compatible avec l'AGPL v3.
+`desktop/js/poelestrauss.js` est issu du [template de plugin Jeedom](https://github.com/jeedom/plugin-template) et garde sa notice d'origine (GNU GPL v3 ou ultérieure), compatible avec l'AGPL v3.
 
 Protocole Tuya 3.3 réimplémenté d'après la documentation publique de [tinytuya](https://github.com/jasonacox/tinytuya) ; correspondance des points établie à partir de [Tuya Local](https://github.com/make-all/tuya-local) et vérifiée sur le poêle.

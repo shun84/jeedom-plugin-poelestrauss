@@ -1,15 +1,15 @@
 <?php
 require_once dirname(__FILE__) . '/../../../core/php/core.inc.php';
 
-function tuyalocal_install() {
+function poelestrauss_install() {
 }
 
-function tuyalocal_update() {
-  foreach (eqLogic::byType('tuyalocal') as $eqLogic) {
+function poelestrauss_update() {
+  foreach (eqLogic::byType('poelestrauss') as $eqLogic) {
     $eqLogic->migratePreset();
     $eqLogic->save();
   }
 }
 
-function tuyalocal_remove() {
+function poelestrauss_remove() {
 }
