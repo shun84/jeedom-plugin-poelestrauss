@@ -1,0 +1,20 @@
+{
+    "id": "tuyalocal",
+    "name": "Tuya Local",
+    "pluginVersion": "0.4.0",
+    "description": {
+        "fr_FR": "Lecture et commande locales d'appareils Tuya (protocole 3.3), sans cloud"
+    },
+    "licence": "AGPL",
+    "author": "Shun",
+    "require": "4.4",
+    "category": "heating",
+    "hasDependency": false,
+    "hasOwnDeamon": false,
+    "maxDependancyInstallTime": 0,
+    "changelog": "",
+    "changelog_beta": "",
+    "documentation": "",
+    "documentation_beta": "",
+    "language": ["fr_FR"]
+}
