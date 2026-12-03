@@ -1,14 +1,14 @@
 {
     "id": "poelestrauss",
     "name": "Poêle Strauss",
-    "pluginVersion": "0.5.0",
+    "pluginVersion": "0.5.1",
     "description": {
         "fr_FR": "Pilotage local, sans cloud, du poêle à granulés Strauss Egra (module Wi-Fi Tuya, protocole 3.3)"
     },
     "licence": "AGPL",
     "author": "Shun",
     "require": "4.4",
-    "category": "heating",
+    "category": "wellness",
     "hasDependency": false,
     "hasOwnDeamon": false,
     "maxDependancyInstallTime": 0,

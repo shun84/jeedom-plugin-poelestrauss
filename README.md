@@ -4,7 +4,7 @@
 
 Plugin [Jeedom](https://www.jeedom.com) pour piloter **en local**, sans cloud, un poêle à granulés **Strauss Egra** équipé de son module Wi-Fi Tuya.
 
-**Version 0.5.0** · Jeedom 4.4 ou supérieur · sans dépendance ni démon
+**Version 0.5.1** · Jeedom 4.4 ou supérieur · sans dépendance ni démon
 
 > **Plugin spécifique.** Il a été écrit et testé pour un seul appareil : le poêle à granulés Strauss Egra V2 avec l'option Wi-Fi (module Tuya, protocole 3.3). Ce n'est pas un plugin Tuya universel : un autre appareil Tuya sera lu (ses points apparaîtront en « DP n »), mais les noms, les modes et les commandes ne lui correspondront pas.
 >

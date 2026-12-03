@@ -1,5 +1,9 @@
 # Changelog Poêle Strauss
 
+# 0.5.1
+
+- Catégorie du plugin : Confort (la catégorie « heating » n'existe que pour les équipements)
+
 # 0.5.0
 
 - Nouvel ID logique `poelestrauss` (l'ID `tuyalocal` est déjà pris par un plugin du Market) ; nom affiché « Poêle Strauss »
